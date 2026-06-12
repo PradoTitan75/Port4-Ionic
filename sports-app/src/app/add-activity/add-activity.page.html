@@ -1,0 +1,42 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="transparent">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard" aria-label="Go Back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>New Activity</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="auth-container animate-slide-in" style="justify-content: flex-start; padding-top: 10px;">
+    
+    <div class="sports-card" style="padding: 20px;">
+      <ion-item class="sports-input" lines="none">
+        <ion-icon name="bicycle-outline" slot="start"></ion-icon>
+        <ion-input type="text" placeholder="Activity Type (e.g. Running)" aria-label="Activity Type" [(ngModel)]="type"></ion-input>
+      </ion-item>
+
+      <ion-item class="sports-input" lines="none">
+        <ion-icon name="time-outline" slot="start"></ion-icon>
+        <ion-input type="number" placeholder="Duration (minutes)" aria-label="Duration" [(ngModel)]="duration"></ion-input>
+      </ion-item>
+
+      <ion-item class="sports-input" lines="none">
+        <ion-icon name="flame-outline" slot="start"></ion-icon>
+        <ion-input type="number" placeholder="Calories Burned" aria-label="Calories Burned" [(ngModel)]="calories"></ion-input>
+      </ion-item>
+
+      <ion-item class="sports-input" lines="none">
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+        <ion-datetime-button datetime="datetime"></ion-datetime-button>
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime id="datetime" [(ngModel)]="date" presentation="date"></ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </ion-item>
+
+      <ion-button expand="block" class="sports-button" (click)="saveActivity()" aria-label="Save Activity">Save Activity</ion-button>
+    </div>
+  </div>
+</ion-content>

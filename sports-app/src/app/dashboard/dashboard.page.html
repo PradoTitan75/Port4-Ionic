@@ -1,0 +1,47 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="transparent">
+    <ion-title style="font-weight: bold; font-size: 1.5rem;">FitTrack</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="viewProfile()" aria-label="Profile">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="logout()" aria-label="Logout">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="animate-slide-in">
+    <h2 style="margin-top: 0;">Welcome, <span style="color: var(--ion-color-primary);">{{ userName }}</span>!</h2>
+    <p style="color: #ccc;">Here is your activity history.</p>
+
+    <div *ngIf="activities.length === 0" style="text-align: center; margin-top: 50px;">
+      <ion-icon name="bicycle-outline" style="font-size: 4rem; color: #555;"></ion-icon>
+      <p style="color: #aaa;">No activities yet. Start tracking!</p>
+    </div>
+
+    <ion-list style="background: transparent;">
+      <div *ngFor="let act of activities" class="sports-card" style="padding: 15px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center;">
+          <ion-icon name="flame" style="color: var(--ion-color-primary); font-size: 2rem; margin-right: 15px;"></ion-icon>
+          <div>
+            <h3 style="margin: 0; font-weight: bold; font-size: 1.2rem;">{{ act.type }}</h3>
+            <p style="margin: 5px 0 0; color: #ccc; font-size: 0.9rem;">{{ act.date | date:'shortDate' }} - {{ act.duration }} mins</p>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <strong style="color: var(--ion-color-secondary); font-size: 1.1rem;">{{ act.calories }} kcal</strong>
+        </div>
+      </div>
+    </ion-list>
+  </div>
+
+  <!-- FAB Button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="addActivity()" aria-label="Add Activity">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,34 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="transparent">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard" aria-label="Go Back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="animate-slide-in" style="text-align: center; margin-top: 20px;">
+    <ion-avatar style="width: 100px; height: 100px; margin: 0 auto 20px;">
+      <img src="https://api.dicebear.com/7.x/avataaars/svg?seed={{user?.name || 'User'}}" alt="Avatar" />
+    </ion-avatar>
+
+    <h2 style="font-size: 2rem; font-weight: bold; margin: 0;">{{ user?.name }}</h2>
+    <p style="color: var(--ion-color-primary); font-weight: bold;">{{ user?.email }}</p>
+
+    <div class="sports-card" style="margin-top: 30px; padding: 20px; display: flex; justify-content: space-around;">
+      <div>
+        <h3 style="margin: 0; font-size: 1.8rem; color: var(--ion-color-secondary);">{{ totalActivities }}</h3>
+        <p style="margin: 5px 0 0; color: #ccc; font-size: 0.9rem;">Workouts</p>
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 1.8rem; color: var(--ion-color-secondary);">{{ totalDuration }}</h3>
+        <p style="margin: 5px 0 0; color: #ccc; font-size: 0.9rem;">Minutes</p>
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 1.8rem; color: var(--ion-color-secondary);">{{ totalCalories }}</h3>
+        <p style="margin: 5px 0 0; color: #ccc; font-size: 0.9rem;">Kcal</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

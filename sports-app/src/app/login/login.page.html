@@ -1,0 +1,25 @@
+<ion-content class="ion-padding">
+  <div class="auth-container animate-slide-in">
+    <h1 class="sports-title">FitTrack</h1>
+    <p style="text-align:center; margin-bottom: 30px; color: #ccc;">Your Personal Sports Tracker</p>
+
+    <div class="sports-card" style="padding: 20px;">
+      <ion-item class="sports-input" lines="none">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-input type="email" placeholder="Email" aria-label="Email" [(ngModel)]="email"></ion-input>
+      </ion-item>
+
+      <ion-item class="sports-input" lines="none">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input type="password" placeholder="Password" aria-label="Password" [(ngModel)]="password"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="sports-button" (click)="login()" aria-label="Login Button">Login</ion-button>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <a routerLink="/forgot-password" style="color: var(--ion-color-secondary); text-decoration: none; display: block; margin-bottom: 10px;">Forgot Password?</a>
+      <p>Don't have an account? <a routerLink="/register" style="color: var(--ion-color-primary); font-weight: bold; text-decoration: none;">Register</a></p>
+    </div>
+  </div>
+</ion-content>
